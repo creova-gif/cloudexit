@@ -1,0 +1,10 @@
+{
+  "version": "1.0.1",
+  "tier": "synthetic",
+  "provenance": "All fixtures authored by hand for CI; no customer data, no scraped data. Apache-2.0.",
+  "fixtures": [
+    {"id": "lockin-basic", "kind": "lockin", "path": "fixtures/lockin-basic"},
+    {"id": "lockin-edge", "kind": "lockin", "path": "fixtures/lockin-edge"},
+    {"id": "egress-monthly", "kind": "egress", "path": "fixtures/egress-monthly"}
+  ]
+}

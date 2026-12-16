@@ -1,0 +1,12 @@
+{
+  "findings": [
+    {"resource_type": "aws_sqs_queue", "name": "jobs", "proprietary": true},
+    {"resource_type": "aws_lambda_function", "name": "worker", "proprietary": true},
+    {"resource_type": "google_pubsub_topic", "name": "events", "proprietary": true},
+    {"resource_type": "azurerm_cosmosdb_account", "name": "docs", "proprietary": true},
+    {"resource_type": "aws_instance", "name": "web", "proprietary": false},
+    {"resource_type": "google_alloydb_cluster", "name": "pg", "proprietary": true},
+    {"resource_type": "google_cloud_run_v2_service", "name": "api", "proprietary": true},
+    {"resource_type": "google_compute_network", "name": "vpc", "proprietary": false}
+  ]
+}

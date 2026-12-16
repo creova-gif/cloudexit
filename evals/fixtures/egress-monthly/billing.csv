@@ -1,0 +1,5 @@
+period,egress_gb,egress_cost_usd,region
+2026-08,5000,450.00,eu-west-1
+2026-09,6000,540.00,eu-west-1
+2026-10,7000,630.00,eu-west-1
+2026-11,8000,720.00,eu-west-1

@@ -1,0 +1,59 @@
+# CloudExit
+
+Open-core EU Data Act (effective **2027-01-12**) cloud portability & egress
+leverage console. It produces **evidence-backed dossiers** for hyperscaler
+EDA negotiations and migration reviews — not exits.
+
+Two deterministic analyzers, one page of output, every figure carrying a
+file:line or billing-export evidence pointer:
+
+| Command | What it does |
+|---------|--------------|
+| `cloudexit audit <dir>` | Scans Terraform/OpenTofu `.tf` files, maps ~110 proprietary AWS/GCP/Azure resource types to open equivalents, lists unclassified provider resources as blind spots |
+| `cloudexit egress <csv>` | Monthly + annualized egress run-rate and the post-Data-Act delta from a billing-export CSV |
+| `cloudexit dossier <dir> --csv <export> [--out file]` | Composes both into the one-page dossier |
+
+Billing CSV columns: `period` (YYYY-MM), `egress_gb`, `egress_cost_usd`, optional `region`.
+
+## Install / run
+
+```bash
+pip install -e .                      # or run without install:
+PYTHONPATH=src python3 -m cloudexit.cli dossier examples/infra --csv examples/billing/egress.csv
+```
+
+## Open-core boundary
+
+- `src/cloudexit/` — Apache-2.0, zero artificial limits, 100% standalone
+  (stdlib + pydantic only).
+- `ee/` — commercial features gated by `CLOUDEXIT_LICENSE_KEY`. All OSS tests
+  must pass with `ee/` deleted; core probes it via a guarded `ImportError`.
+
+## Evaluation & benchmarks
+
+- `evals/` — versioned fixtures (`MANIFEST.json`, tier: `synthetic`,
+  hand-authored, no customer data).
+- `benchmarks/run_benchmarks.py` — deterministic invariant gate
+  (`>=99%` required); writes tier-tagged JSON to `benchmarks/results/`.
+  Baselines are documented facts only — unmeasured baselines are marked
+  pending, never fabricated.
+
+```bash
+python3 benchmarks/run_benchmarks.py
+pytest                       # with ee/ present
+mv ee /tmp/ee && pytest; mv /tmp/ee ee   # OSS-core proof
+```
+
+## Honest scope
+
+Deferred per `docs/adr/001-dossier-not-exit.md`: SHA-256 verified cutover,
+CUR/FOCUS-native adapters, multi-repo coverage, automation. The scanner is a
+bounded HCL block extractor, not a full parser — `data` blocks, comments and
+heredocs are handled; dynamic/meta-argument edge cases are not. Dossier
+figures assume a constant egress run-rate (stated in the output).
+## Project hygiene
+
+- `CHANGELOG.md` — release notes (current: 0.1.0)
+- `CONTRIBUTING.md` — boundaries, verification, moat-register rules
+- `SECURITY.md` — private vulnerability reporting
+- `LICENSE` — Apache-2.0 for everything outside `ee/`

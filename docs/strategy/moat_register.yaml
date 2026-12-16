@@ -1,0 +1,102 @@
+# Living Moat Register — CloudExit — Open-Core EU Data Act Cloud Portability & Egress Migration Console
+# Maturity Gates: M0 (Hypothesis) | M1 (Research) | M2 (Prototype) | M3 (Verified) | M4 (Commercial) | M5 (Compounding) | M6 (Durable)
+repo: "cloudexit"
+product_name: "CloudExit — Open-Core EU Data Act Cloud Portability & Egress Migration Console"
+license_model: "open-core"
+last_audited: "2026-12-11"
+summary: "Analyze Terraform/K8s lock-in, calculate EU Data Act (Jan 12, 2027) egress savings, and plan SHA-256 verified cloud exits."
+
+moats:
+  - id: "cloudexit-moat-process-power"
+    category: "process_power"
+    priority: "primary"
+    maturity_gate: "M2"
+    strategic_objective: "Deliver deterministic, auditable, domain-specialized execution workflows resilient to real-world edge cases."
+    competitive_hypothesis: "Generic AI wrappers and manual workflows fail on determinism, exception recovery, and auditability."
+    associated_capabilities:
+      - "Terraform/OpenTofu proprietary-dependency scanner with file:line evidence (lockin.py)"
+      - "Billing-export egress run-rate + Data Act delta estimator (egress.py)"
+      - "One-page dossier composer (dossier.py, cli.py)"
+    implementation_status: "Working prototype; 17 tests + 20/20 deterministic invariants on synthetic fixtures; not yet run on real infra"
+    research_dependencies:
+      - "docs/research/RESEARCH_AGENDA.md"
+    code_locations:
+      - "src/cloudexit/lockin.py"
+      - "src/cloudexit/egress.py"
+      - "src/cloudexit/dossier.py"
+      - "src/cloudexit/cli.py"
+      - "benchmarks/run_benchmarks.py"
+      - "tests/"
+    required_datasets:
+      - "Versioned domain edge-case fixtures in evals/ (v1.0.0, synthetic, hand-authored)"
+    ip_implications: "open-core boundary; core orchestration schemas vs. proprietary/enterprise extensions"
+    commercial_value: "Reduces operational errors, compliance risk, and manual reconciliation hours."
+    evaluation_methodology: "Reproducible end-to-end accuracy, latency, and failure-recovery benchmarks against manual and generic LLM baselines."
+    benchmark_baseline: "Manual workflow / ungrounded frontier LLM wrapper"
+    acceptance_threshold: ">=99% deterministic invariant pass rate; zero unlogged state mutations"
+    latest_verified_result: "20/20 invariants (100%) on synthetic eval fixtures + laboratory run on real GCP Terraform corpus (72 resources, 59 proprietary, 13 unclassified plumbing); generic-LLM baseline pending live run — not fabricated"
+    evidence_references:
+      - "benchmarks/results/latest.json"
+      - "tests/"
+      - "docs/evaluation/EVALUATION_METHODOLOGY.md"
+    remaining_risks:
+      - "Requires real design-partner edge cases to advance from M2 to M3/M4"
+      - "Fixtures are synthetic; per methodology they are not production proof"
+    next_milestone: "Add a real Terraform repo + billing export fixture (pending architect's committed yes per docs/memos/eda-commitment-test.md); verify M3 on non-synthetic tier"
+
+  - id: "cloudexit-moat-proprietary-resources"
+    category: "proprietary_resources"
+    priority: "primary"
+    maturity_gate: "M1"
+    strategic_objective: "Build legally acquired, versioned domain datasets, evaluation suites, and specialized protocol/statutory rule graphs."
+    competitive_hypothesis: "Curated domain truth, held-out evaluation suites, and operational exception taxonomies compound beyond public open-source code."
+    associated_capabilities:
+      - "Versioned domain rulesets and evaluation fixtures"
+      - "Authorized feedback & exception taxonomy capture (opt-in, portable)"
+    implementation_status: "Research & schema design stage"
+    research_dependencies:
+      - "docs/research/RESEARCH_AGENDA.md"
+    code_locations:
+      - "evals/"
+    required_datasets:
+      - "Authorized pilot telemetry and curated public/statutory corpora with full provenance"
+    ip_implications: "Strict data-rights provenance; zero unauthorized training on customer data"
+    commercial_value: "Drives superior accuracy and regulatory/domain reliability competitors cannot scrape."
+    evaluation_methodology: "Held-out domain benchmark accuracy vs. generic baselines"
+    benchmark_baseline: "Public generic benchmarks"
+    acceptance_threshold: "Statistically significant accuracy & reliability gain on held-out domain suite"
+    latest_verified_result: "Not yet benchmarked (M1)"
+    evidence_references:
+      - "docs/MOAT.md"
+      - "evals/MANIFEST.json"
+    remaining_risks:
+      - "Dataset acquisition and partner authorization required for M3+"
+    next_milestone: "Curate initial versioned benchmark dataset in evals/ with provenance manifest"
+
+  - id: "cloudexit-moat-brand-trust"
+    category: "brand_trust"
+    priority: "supporting"
+    maturity_gate: "M1"
+    strategic_objective: "Embed security, privacy, transparency, and verifiable auditability directly into every workflow."
+    competitive_hypothesis: "Enterprise and regulated buyers choose verifiable, transparent, data-portable systems over opaque black-box tools."
+    associated_capabilities:
+      - "STRIDE threat model and security-by-design controls"
+      - "Exportable, portable customer data and honest benchmark reporting"
+    implementation_status: "Threat model and security policy established; runtime controls in progress"
+    research_dependencies: []
+    code_locations:
+      - "docs/THREAT_MODEL.md"
+      - "SECURITY.md"
+    required_datasets: []
+    ip_implications: "Open auditability builds institutional procurement velocity"
+    commercial_value: "Shortens enterprise security review and unlocks regulated buyer tiers."
+    evaluation_methodology: "Automated security/invariant test suite and threat-model control coverage"
+    benchmark_baseline: "Unverified startup MVP"
+    acceptance_threshold: "100% critical/high STRIDE mitigations covered by automated tests"
+    latest_verified_result: "STRIDE threat model documented; runtime hardening queued in TASKS.md"
+    evidence_references:
+      - "docs/THREAT_MODEL.md"
+      - "SECURITY.md"
+    remaining_risks:
+      - "Requires independent security review prior to M4 commercial launch"
+    next_milestone: "Automate security invariant tests and secret-redaction checks in CI"

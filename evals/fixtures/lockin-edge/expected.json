@@ -1,0 +1,7 @@
+{
+  "findings": [
+    {"resource_type": "aws_db_instance", "name": "main", "proprietary": true},
+    {"resource_type": "aws_kinesis_stream", "name": "events", "proprietary": true},
+    {"resource_type": "helm_release", "name": "app", "proprietary": false}
+  ]
+}
