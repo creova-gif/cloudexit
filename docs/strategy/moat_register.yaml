@@ -17,7 +17,7 @@ moats:
       - "Terraform/OpenTofu proprietary-dependency scanner with file:line evidence (lockin.py)"
       - "Billing-export egress run-rate + Data Act delta estimator (egress.py)"
       - "One-page dossier composer (dossier.py, cli.py)"
-    implementation_status: "Working prototype; 17 tests + 20/20 deterministic invariants on synthetic fixtures; not yet run on real infra"
+    implementation_status: "Working prototype; 31 tests + 24/24 deterministic invariants on synthetic fixtures; input-integrity hardened (missing paths fail loudly, unreadable files disclosed, strict CSV payloads); not yet run on real infra"
     research_dependencies:
       - "docs/research/RESEARCH_AGENDA.md"
     code_locations:

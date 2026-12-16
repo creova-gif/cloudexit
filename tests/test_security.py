@@ -115,6 +115,34 @@ def test_egress_rejects_non_finite_value(tmp_path):
         egress.load_csv(f)
 
 
+def test_scan_missing_path_raises_clean_error(tmp_path):
+    # A typo'd path must fail loudly, never produce a "0 resources, no
+    # lock-in" dossier.
+    with pytest.raises(FileNotFoundError):
+        lockin.scan_directory(tmp_path / "does-not-exist")
+    (tmp_path / "file.tf").write_text('resource "aws_sqs_queue" "q" {}\n')
+    with pytest.raises(FileNotFoundError):
+        lockin.scan_directory(tmp_path / "file.tf")  # a file, not a dir
+
+
+def test_unreadable_tf_files_are_disclosed_not_dropped(tmp_path):
+    (tmp_path / "main.tf").write_text('resource "aws_sqs_queue" "q" {}\n')
+    (tmp_path / "garbage.tf").write_bytes(b"\xff\xfe\x00\x01binary")
+    report = lockin.scan_directory(tmp_path)
+    assert report.skipped == ["garbage.tf"]
+    md = lockin.to_markdown(report, source_label=str(tmp_path))
+    assert "garbage.tf" in md
+    assert "audit may be incomplete" in md
+
+
+def test_cli_errors_are_clean_not_tracebacks(tmp_path, capsys):
+    from cloudexit.cli import main
+    assert main(["audit", str(tmp_path / "nope")]) == 2
+    assert "cloudexit: error:" in capsys.readouterr().err
+    assert main(["egress", str(tmp_path / "nope.csv")]) == 2
+    assert "cloudexit: error:" in capsys.readouterr().err
+
+
 def test_scanner_survives_degenerate_input():
     # Unclosed heredoc, unclosed block comment, binary garbage: report what
     # is scannable, never raise on attacker-controlled file contents.

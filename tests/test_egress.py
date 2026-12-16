@@ -47,6 +47,15 @@ def test_missing_columns_raise(tmp_path):
         egress.load_csv(f)
 
 
+def test_bom_prefixed_csv_loads(tmp_path):
+    # Excel-generated billing exports commonly carry a UTF-8 BOM.
+    f = tmp_path / "bom.csv"
+    f.write_text("\ufeffperiod,egress_gb,egress_cost_usd\n2026-09,1000,90.00\n")
+    rows = egress.load_csv(f)
+    assert len(rows) == 1
+    assert rows[0].period == "2026-09"
+
+
 def test_empty_csv(tmp_path):
     f = tmp_path / "empty.csv"
     f.write_text("period,egress_gb,egress_cost_usd\n")

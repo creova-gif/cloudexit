@@ -73,7 +73,7 @@ def load_csv(path: str | Path) -> list[EgressRow]:
     egress_cost_usd, region (optional). Extra columns are ignored.
     """
     p = Path(path)
-    text = p.read_text(encoding="utf-8")
+    text = p.read_text(encoding="utf-8-sig")  # tolerate BOM from Excel exports
     reader = csv.DictReader(io.StringIO(text))
     if reader.fieldnames is None:
         return []

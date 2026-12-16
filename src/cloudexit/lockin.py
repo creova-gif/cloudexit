@@ -35,6 +35,7 @@ class DependencyFinding(BaseModel):
 
 class LockInReport(BaseModel):
     findings: list[DependencyFinding] = Field(default_factory=list)
+    skipped: list[str] = Field(default_factory=list)
 
     @property
     def proprietary(self) -> list[DependencyFinding]:
@@ -275,11 +276,19 @@ def scan_source(text: str, filename: str = "<inline>") -> LockInReport:
 
 def scan_directory(path: str | Path) -> LockInReport:
     root = Path(path)
+    if not root.is_dir():
+        raise FileNotFoundError(f"not a directory or does not exist: {root}")
     report = LockInReport()
     for tf in sorted(root.rglob("*.tf")):
+        if not tf.is_file():
+            continue
         try:
             text = tf.read_text(encoding="utf-8")
         except (OSError, UnicodeDecodeError):
+            # Never understate the audit: unreadable files are disclosed
+            # as blind spots in the rendered report.
+            rel = str(tf.relative_to(root)) if tf.is_relative_to(root) else str(tf)
+            report.skipped.append(rel)
             continue
         rel = str(tf.relative_to(root)) if tf.is_relative_to(root) else str(tf)
         report.findings.extend(scan_source(text, rel).findings)
@@ -321,4 +330,11 @@ def to_markdown(report: LockInReport, source_label: str) -> str:
             "",
         ]
         rows += [f"- `{t}` × {c}" for t, c in sorted(counts.items(), key=lambda kv: -kv[1])]
+    if report.skipped:
+        rows += [
+            "",
+            f"Skipped unreadable files ({len(report.skipped)} — audit may be incomplete):",
+            "",
+        ]
+        rows += [f"- `{s}`" for s in report.skipped]
     return "\n".join(rows) + "\n"

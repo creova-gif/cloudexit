@@ -53,7 +53,11 @@ def main(argv: list[str] | None = None) -> int:
     p_dossier.set_defaults(func=_cmd_dossier)
 
     args = parser.parse_args(argv)
-    return args.func(args)
+    try:
+        return args.func(args)
+    except (OSError, ValueError) as e:
+        sys.stderr.write(f"cloudexit: error: {e}\n")
+        return 2
 
 
 if __name__ == "__main__":

@@ -6,3 +6,4 @@
 - [x] Verify 100% OSS pytest pass rate with ee/ deleted
 - [x] Automate security invariant tests (`tests/test_security.py`) + secrets-pattern scan in CI — brand_trust milestone
 - [x] Strict egress CSV validation: non-numeric, missing, and non-finite values fail with file:line detail (was silent 0.0)
+- [x] Input-integrity hardening: missing scan path raises, unreadable .tf files disclosed as blind spots (not dropped), BOM-tolerant CSV, clean CLI errors (exit 2, no tracebacks)
