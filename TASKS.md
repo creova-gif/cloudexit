@@ -4,3 +4,5 @@
 - [x] Implement pre- vs. post-Jan 12, 2027 EU Data Act egress & switching-fee estimator
 - [ ] Build SHA-256 verified S3-to-GCS/MinIO dry-run sync planner and CLI report — deferred per ADR-001 (no exit demand; KILL/CONTINUE gate on 2027-01-09)
 - [x] Verify 100% OSS pytest pass rate with ee/ deleted
+- [x] Automate security invariant tests (`tests/test_security.py`) + secrets-pattern scan in CI — brand_trust milestone
+- [x] Strict egress CSV validation: non-numeric, missing, and non-finite values fail with file:line detail (was silent 0.0)

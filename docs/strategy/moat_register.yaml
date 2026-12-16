@@ -3,7 +3,7 @@
 repo: "cloudexit"
 product_name: "CloudExit — Open-Core EU Data Act Cloud Portability & Egress Migration Console"
 license_model: "open-core"
-last_audited: "2026-12-11"
+last_audited: "2026-12-16"
 summary: "Analyze Terraform/K8s lock-in, calculate EU Data Act (Jan 12, 2027) egress savings, and plan SHA-256 verified cloud exits."
 
 moats:
@@ -76,13 +76,13 @@ moats:
   - id: "cloudexit-moat-brand-trust"
     category: "brand_trust"
     priority: "supporting"
-    maturity_gate: "M1"
+    maturity_gate: "M2"
     strategic_objective: "Embed security, privacy, transparency, and verifiable auditability directly into every workflow."
     competitive_hypothesis: "Enterprise and regulated buyers choose verifiable, transparent, data-portable systems over opaque black-box tools."
     associated_capabilities:
       - "STRIDE threat model and security-by-design controls"
       - "Exportable, portable customer data and honest benchmark reporting"
-    implementation_status: "Threat model and security policy established; runtime controls in progress"
+    implementation_status: "Threat model and security policy established; runtime controls implemented and automatically verified (read-only analysis, no network/process calls in OSS core, no secret echo into output, strict CSV payload validation, CI secrets scan)"
     research_dependencies: []
     code_locations:
       - "docs/THREAT_MODEL.md"
@@ -93,10 +93,12 @@ moats:
     evaluation_methodology: "Automated security/invariant test suite and threat-model control coverage"
     benchmark_baseline: "Unverified startup MVP"
     acceptance_threshold: "100% critical/high STRIDE mitigations covered by automated tests"
-    latest_verified_result: "STRIDE threat model documented; runtime hardening queued in TASKS.md"
+    latest_verified_result: "9 security invariant tests pass + secrets-pattern gate in CI (27/27 total pytest, 2026-12-16); strict CSV validation rejects non-numeric/missing/non-finite values with file:line detail"
     evidence_references:
       - "docs/THREAT_MODEL.md"
       - "SECURITY.md"
+      - "tests/test_security.py"
+      - ".github/workflows/ci.yml"
     remaining_risks:
       - "Requires independent security review prior to M4 commercial launch"
-    next_milestone: "Automate security invariant tests and secret-redaction checks in CI"
+    next_milestone: "Independent security review and first design-partner pilot to advance toward M3/M4"

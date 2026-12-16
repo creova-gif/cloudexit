@@ -8,6 +8,12 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
+      - name: Secrets scan — no credentials in tracked files
+        run: |
+          if git grep -nIE 'AKIA[0-9A-Z]{16}|-----BEGIN [A-Z ]*PRIVATE KEY-----|ghp_[A-Za-z0-9]{36}|xox[baprs]-[A-Za-z0-9-]{10,}' -- .; then
+            echo "::error::secret-like pattern found in tracked files"
+            exit 1
+          fi
       - run: pip install pytest pydantic
       - run: pytest
       - name: Verify OSS tests pass without ee/

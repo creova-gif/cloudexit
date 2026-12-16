@@ -15,6 +15,7 @@ from __future__ import annotations
 
 import csv
 import io
+import math
 from pathlib import Path
 
 from pydantic import BaseModel, ConfigDict, Field
@@ -48,11 +49,21 @@ class EgressEstimate(BaseModel):
         return f"{self.source_file} lines {first}-{last} ({self.months_observed} periods)"
 
 
-def _to_float(value: str, default: float = 0.0) -> float:
+def _to_float(value: str | None, *, field: str, source: Path, row: int) -> float:
+    raw = (value or "").strip()
+    if not raw:
+        raise ValueError(f"{source} line {row}: missing required value '{field}'")
     try:
-        return float(value.replace(",", "").replace("$", "").strip())
-    except (ValueError, AttributeError):
-        return default
+        parsed = float(raw.replace(",", "").replace("$", ""))
+    except ValueError:
+        raise ValueError(
+            f"{source} line {row}: non-numeric '{field}' value {raw!r}"
+        ) from None
+    if not math.isfinite(parsed):
+        raise ValueError(
+            f"{source} line {row}: non-finite '{field}' value {raw!r}"
+        )
+    return parsed
 
 
 def load_csv(path: str | Path) -> list[EgressRow]:
@@ -82,8 +93,8 @@ def load_csv(path: str | Path) -> list[EgressRow]:
         rows.append(
             EgressRow(
                 period=(rec.get(period_col) or "").strip(),
-                egress_gb=_to_float(rec.get(gb_col, "")),
-                egress_cost_usd=_to_float(rec.get(cost_col, "")),
+                egress_gb=_to_float(rec.get(gb_col), field=gb_col, source=p, row=i),
+                egress_cost_usd=_to_float(rec.get(cost_col), field=cost_col, source=p, row=i),
                 region=(rec.get(region_col) or "").strip() if region_col else "",
                 source_row=i,
             )

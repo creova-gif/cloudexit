@@ -26,7 +26,7 @@ Expanding Terraform-to-open-equivalent mappings and verified cutover playbooks c
 | **2. Proprietary Resources** | Primary | `M1` | Domain-specific evaluation datasets, statutory/protocol rule graphs, and verified operational schemas. Advance to `M3` via versioned datasets and IP provenance register. |
 | **3. Switching Costs** | Primary | `M1` | Earned through accumulated operational history, audit trails, and workflow integrations—with full data export/portability (never artificial lock-in). |
 | **4. Counter-Positioning** | Secondary | `M1` | Open-core / local-first / sovereign / usage-metered economics that legacy enterprise incumbents cannot copy without cannibalizing seat-based or consulting margins. |
-| **5. Brand Trust** | Supporting | `M1` | Security-by-design (`docs/THREAT_MODEL.md`), transparent benchmarks, zero fabricated claims, and verifiable audit outputs. |
+| **5. Brand Trust** | Supporting | `M2` | Security-by-design (`docs/THREAT_MODEL.md`), transparent benchmarks, zero fabricated claims, and verifiable audit outputs. Security invariants automated in `tests/test_security.py` + CI secrets scan. |
 | **6. Network Effects** | Conditional | `M0` | Activated only where multi-party custody, liquidity, shared threat intel, or ecosystem plugins genuinely compound utility per participant. |
 | **7. Scale Economies** | Supporting | `M1` | Lower cost per verified outcome via deterministic local engines, intelligent caching, and cost-aware inference routing. |
 
