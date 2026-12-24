@@ -7,3 +7,4 @@
 - [x] Automate security invariant tests (`tests/test_security.py`) + secrets-pattern scan in CI — brand_trust milestone
 - [x] Strict egress CSV validation: non-numeric, missing, and non-finite values fail with file:line detail (was silent 0.0)
 - [x] Input-integrity hardening: missing scan path raises, unreadable .tf files disclosed as blind spots (not dropped), BOM-tolerant CSV, clean CLI errors (exit 2, no tracebacks)
+- [ ] KILL/CONTINUE gate 2027-01-09 — run `docs/memos/kill-continue-2027-01-09.md` (architect committed yes required: named event + repo + billing export access)
