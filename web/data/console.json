@@ -1,0 +1,80 @@
+{
+  "generated_at": "2026-12-25T16:09:59Z",
+  "scan": {
+    "source": "examples/infra",
+    "resources_total": 6,
+    "proprietary_count": 5,
+    "portable_count": 0,
+    "unclassified_count": 1,
+    "unclassified": [
+      {
+        "resource_type": "aws_instance",
+        "provider": "aws",
+        "evidence": "main.tf:23"
+      }
+    ],
+    "skipped_files": [],
+    "proprietary_groups": [
+      {
+        "resource_type": "aws_dynamodb_table",
+        "provider": "aws",
+        "count": 1,
+        "equivalent": "PostgreSQL / ScyllaDB",
+        "kind": "kv-document",
+        "note": "wide-column key-value",
+        "evidence": "main.tf:11"
+      },
+      {
+        "resource_type": "aws_eks_cluster",
+        "provider": "aws",
+        "count": 1,
+        "equivalent": "vanilla Kubernetes (k3s/Talos)",
+        "kind": "orchestration",
+        "note": "",
+        "evidence": "main.tf:15"
+      },
+      {
+        "resource_type": "aws_elasticache_cluster",
+        "provider": "aws",
+        "count": 1,
+        "equivalent": "Valkey / Redis / Dragonfly",
+        "kind": "cache",
+        "note": "",
+        "evidence": "main.tf:19"
+      },
+      {
+        "resource_type": "aws_lambda_function",
+        "provider": "aws",
+        "count": 1,
+        "equivalent": "Knative / OpenFaaS",
+        "kind": "serverless",
+        "note": "",
+        "evidence": "main.tf:6"
+      },
+      {
+        "resource_type": "aws_sqs_queue",
+        "provider": "aws",
+        "count": 1,
+        "equivalent": "NATS JetStream / RabbitMQ",
+        "kind": "queue",
+        "note": "",
+        "evidence": "main.tf:2"
+      }
+    ],
+    "portable_types": []
+  },
+  "egress": {
+    "source": "examples/billing/egress.csv",
+    "months_observed": 5,
+    "period_range": [
+      "2026-07",
+      "2026-11"
+    ],
+    "monthly_gb_mean": 9120.0,
+    "monthly_cost_mean_usd": 820.8,
+    "annualized_cost_usd": 9849.6,
+    "post_act_annual_cost_usd": 0.0,
+    "projected_annual_savings_usd": 9849.6,
+    "evidence": "examples/billing/egress.csv lines 2-6 (5 periods)"
+  }
+}

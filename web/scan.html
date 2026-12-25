@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>cloudexit — Lock-in Scan</title>
 <link rel="stylesheet" href="assets/console.css">
+<script src="assets/console.js" defer></script>
 </head>
 <body>
 
@@ -32,8 +33,8 @@
 
   <main class="page">
     <div class="page-head">
-      <h1 class="page-title">Lock-in Scan — acme-prod.tfstate</h1>
-      <span class="page-meta">Scan complete · 847 resources parsed · 14:01 UTC</span>
+      <h1 class="page-title" data-cx="title">Lock-in Scan — acme-prod.tfstate</h1>
+      <span class="page-meta" data-cx="meta">Scan complete · 847 resources parsed · 14:01 UTC</span>
       <div class="page-actions">
         <a class="btn btn-ghost" href="scan.html">Re-scan</a>
         <a class="btn btn-primary" href="route.html">Plan first route</a>
@@ -42,13 +43,13 @@
 
     <div class="score-card">
       <div>
-        <div class="score-num">71<small>/100</small></div>
-        <div class="sec-label" style="margin-bottom:0;">Lock-in score</div>
+        <div class="score-num" data-cx="score">71<small>/100</small></div>
+        <div class="sec-label" data-cx="score-label" style="margin-bottom:0;">Lock-in score</div>
       </div>
       <div class="score-body">
-        <div class="verdict">Moderately locked — exits are priced, bindings are the work</div>
+        <div class="verdict" data-cx="verdict">Moderately locked — exits are priced, bindings are the work</div>
         <div class="vb-sub">Scored on bindings, portability and exit surface — not on your bill.</div>
-        <div class="score-bar" role="img" aria-label="Lock-in score 71 out of 100">
+        <div class="score-bar" role="img" data-cx="bar" aria-label="Lock-in score 71 out of 100">
           <i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i><i></i><i></i>
         </div>
       </div>
@@ -56,9 +57,9 @@
 
     <table class="tbl">
       <thead>
-        <tr><th>Finding</th><th>Resources</th><th>Severity</th><th>Exit impact</th></tr>
+        <tr><th>Finding</th><th>Resources</th><th data-cx="col-evidence">Severity</th><th>Exit impact</th></tr>
       </thead>
-      <tbody>
+      <tbody data-cx="findings">
         <tr>
           <td class="cell-strong">Terraform-managed IAM bindings</td>
           <td class="mono">34</td>
@@ -100,27 +101,29 @@
 
     <div class="scan-foot">
       <span class="badge">Scan ran locally — state file never left this machine</span>
-      <span class="note-mono">cloudexit scan ./acme-prod.tfstate</span>
+      <span class="note-mono" data-cx="command">cloudexit scan ./acme-prod.tfstate</span>
     </div>
   </main>
 
   <aside class="siderail">
     <div class="side-block">
-      <div class="sec-label">Exit estimate — acme-prod</div>
-      <div class="big-figure">38.6 TB</div>
-      <div class="big-figure-sub">bytes with a priced way out</div>
+      <div class="sec-label" data-cx="estimate-title">Exit estimate — acme-prod</div>
+      <div class="big-figure" data-cx="figure">38.6 TB</div>
+      <div class="big-figure-sub" data-cx="figure-sub">bytes with a priced way out</div>
       <hr>
-      <div class="row"><span class="k">Egress spend now</span><span class="v">$61,800/yr</span></div>
-      <div class="row"><span class="k">After routes</span><span class="v ok">-$41,203/yr (-67%)</span></div>
-      <div class="row"><span class="k">First route</span><span class="v">s3→cdn peer</span></div>
-      <div class="row"><span class="k">First receipt in</span><span class="v">~2 days</span></div>
+      <div class="row"><span class="k">Egress spend now</span><span class="v" data-cx="spend">$61,800/yr</span></div>
+      <div class="row"><span class="k">After routes</span><span class="v ok" data-cx="after">-$41,203/yr (-67%)</span></div>
+      <div class="row"><span class="k">Months observed</span><span class="v" data-cx="months">—</span></div>
+      <div class="row"><span class="k">Evidence</span><span class="v" data-cx="evidence">—</span></div>
     </div>
 
     <div class="side-block">
-      <div class="sec-label">Top exits by $</div>
+      <div class="sec-label" data-cx="top-exits-title">Top exits by $</div>
+      <div data-cx="top-exits">
       <div class="row"><span style="font-size:13px; font-weight:600;">media→cdn</span><span class="v ok">-$18.4k/yr</span></div>
       <div class="row"><span style="font-size:13px; font-weight:600;">logs→archive</span><span class="v ok">-$9.1k/yr</span></div>
       <div class="row"><span style="font-size:13px; font-weight:600;">db→replica</span><span class="v ok">-$6.0k/yr</span></div>
+      </div>
     </div>
 
     <div class="side-block" style="position:sticky; top:24px;">
@@ -136,11 +139,11 @@
 <footer class="statusbar">
   <span>cloudexit v0.8.3</span>
   <span class="sep">·</span>
-  <span>Scan 847 resources</span>
+  <span data-cx="sb-scan">Scan 847 resources</span>
   <span class="sep">·</span>
-  <span>Lock-in 71/100</span>
+  <span data-cx="sb-lockin">Lock-in 71/100</span>
   <span class="sep">·</span>
-  <span>Exit <span class="num">-$41,203/yr</span></span>
+  <span data-cx="sb-exit">Exit <span class="num">-$41,203/yr</span></span>
   <span class="live">Router live</span>
 </footer>
 

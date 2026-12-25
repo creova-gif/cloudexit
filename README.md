@@ -50,11 +50,18 @@ mv ee /tmp/ee && pytest; mv /tmp/ee ee   # OSS-core proof
 brand kit (Paper file `01M9S069VQEJ3MKPZPGFTAZVD0`, page `Pa9`): routes,
 route detail, lock-in scan, exit guards, spike watch, receipts ledger. No
 build step and no backend — figures are the kit's representative data, not
-live meter output.
+live meter output. Exception: the lock-in scan screen hydrates from real
+analyzer output when `web/data/console.json` exists:
 
 ```bash
-python3 -m http.server 8471 -d web   # then open http://127.0.0.1:8471/
+python3 web/build_snapshot.py           # real scan → web/data/console.json
+python3 -m http.server 8471 -d web      # then open http://127.0.0.1:8471/
 ```
+
+`build_snapshot.py` runs `lockin.scan_directory` + `egress.estimate` over
+`examples/infra` and `examples/billing/egress.csv`. Without the JSON the page
+renders the kit's representative figures and labels them as such in the
+page meta line.
 
 ## Honest scope
 
