@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>cloudexit — Receipts &amp; Ledger</title>
+<link rel="stylesheet" href="assets/console.css">
+</head>
+<body>
+
+<header class="topbar">
+  <a class="brand" href="index.html">
+    <svg width="14" height="14" viewBox="0 0 14 14" fill="currentColor" aria-hidden="true"><rect x="0" y="0" width="6" height="6" rx="1"/><rect x="8" y="0" width="6" height="6" rx="1"/><rect x="0" y="8" width="6" height="6" rx="1"/><rect x="8" y="8" width="6" height="6" rx="1"/></svg>
+    cloudexit
+  </a>
+  <span class="crumb">Console / Receipts &amp; Ledger</span>
+  <div class="topbar-right">
+    <span class="live">Router live</span>
+    <span class="userchip">op.alves</span>
+  </div>
+</header>
+
+<div class="frame">
+  <nav class="rail" aria-label="Console sections">
+    <a href="index.html" title="Routes"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg></a>
+    <a href="route.html" title="Route detail"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="5" cy="6" r="2"/><circle cx="19" cy="18" r="2"/><path d="M7 6h6a4 4 0 0 1 4 4v4"/><path d="M14 14.5l3 3.5 3-3.5"/></svg></a>
+    <a href="scan.html" title="Lock-in scan"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 7V5a2 2 0 0 1 2-2h2M17 3h2a2 2 0 0 1 2 2v2M21 17v2a2 2 0 0 1-2 2h-2M7 21H5a2 2 0 0 1-2-2v-2"/><path d="M7 12h10"/></svg></a>
+    <a href="spike.html" title="Spike watch"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 12h4l3-8 4 16 3-8h4"/></svg></a>
+    <a href="guards.html" title="Exit guards"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 3l7 3v5c0 4.6-3 8.6-7 10-4-1.4-7-5.4-7-10V6z"/></svg></a>
+    <a href="receipts.html" aria-current="page" title="Receipts ledger"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M6 3h12v18l-3-1.8-3 1.8-3-1.8-3 1.8z"/><path d="M9.5 8h5M9.5 12h5"/></svg></a>
+  </nav>
+
+  <main class="page">
+    <div class="page-head">
+      <h1 class="page-title">Receipts &amp; Ledger</h1>
+      <span class="page-meta">Nov · 14 receipts settled · -$41,203 wtd</span>
+      <div class="page-actions">
+        <a class="btn btn-ghost" href="receipts.html">Export CSV</a>
+        <a class="btn btn-primary" href="receipts.html">Send to finance</a>
+      </div>
+    </div>
+
+    <table class="tbl">
+      <thead>
+        <tr><th>Receipt</th><th>Route</th><th>Bytes</th><th>Δ $</th><th>Settled</th><th>Handle</th></tr>
+      </thead>
+      <tbody>
+        <tr><td class="cell-strong">#88113</td><td class="cell-route">r-4471 · s3→cdn peer</td><td class="mono">1.1 TB</td><td class="mono st-ok">-$1,412</td><td class="mono">14:02</td><td class="mono st-steel">rb:9f2c</td></tr>
+        <tr><td class="cell-strong">#88112</td><td class="cell-route">r-4470 · api→edge cache</td><td class="mono">0.6 TB</td><td class="mono st-ok">-$386</td><td class="mono">13:47</td><td class="mono st-steel">rb:71aa</td></tr>
+        <tr><td class="cell-strong">#88111</td><td class="cell-route">r-4469 · db→replica eu</td><td class="mono">2.0 TB</td><td class="mono st-ok">-$2,018</td><td class="mono">11:20</td><td class="mono st-steel">rb:c4d1</td></tr>
+        <tr><td class="cell-strong">#88110</td><td class="cell-route">r-4468 · eu→us transit</td><td class="mono">0.3 TB</td><td class="mono st-ok">-$94</td><td class="mono">09:15</td><td class="mono st-steel">rb:88f0</td></tr>
+        <tr><td class="cell-strong st-mute">#88109</td><td class="cell-route st-mute">r-4467 · media→cdn · rolled back</td><td class="mono st-mute">0.2 TB</td><td class="mono st-warn">+$41</td><td class="mono st-mute">08:03</td><td class="mono st-warn">rb:used</td></tr>
+        <tr><td class="cell-strong">#88108</td><td class="cell-route">r-4466 · logs→archive s3</td><td class="mono">4.1 TB</td><td class="mono st-ok">-$3,770</td><td class="mono">06:44</td><td class="mono st-steel">rb:02be</td></tr>
+        <tr><td class="cell-strong">#88107</td><td class="cell-route">r-4465 · gcs→onprem burst</td><td class="mono">0.6 TB</td><td class="mono st-ok">-$2,310</td><td class="mono">04:12</td><td class="mono st-steel">rb:5d19</td></tr>
+        <tr><td class="cell-strong">#88106</td><td class="cell-route">r-4464 · az→partner vnet</td><td class="mono">0.4 TB</td><td class="mono st-ok">-$1,204</td><td class="mono">02:58</td><td class="mono st-steel">rb:b007</td></tr>
+        <tr><td class="cell-strong">#88105</td><td class="cell-route">r-4463 · cf free-tier lane</td><td class="mono">0.1 TB</td><td class="mono st-ok">-$612</td><td class="mono">00:31</td><td class="mono st-steel">rb:e412</td></tr>
+      </tbody>
+    </table>
+
+    <div class="pending-head">Pending settlement — settles on shift close</div>
+    <table class="tbl">
+      <tbody>
+        <tr class="pending"><td class="cell-route">#88114</td><td class="cell-route">r-4471 · s3→cdn peer · in flight</td><td class="mono">0.4 TB</td><td class="mono">est -$512</td><td class="mono">—</td><td class="mono">rb:armed</td></tr>
+        <tr class="pending"><td class="cell-route">#88115</td><td class="cell-route">r-4472 · backups→coldline · queued</td><td class="mono">6.0 TB</td><td class="mono">est -$4,880</td><td class="mono">—</td><td class="mono">rb:armed</td></tr>
+      </tbody>
+    </table>
+
+    <div class="scan-foot" style="margin-top:var(--ar-sp-5);">
+      <span class="badge">Ledger exported 14:06 · sha-256 signed</span>
+      <span class="note">finance@meridian reconciles against the provider invoice — no screenshots.</span>
+    </div>
+
+    <div class="total-row">
+      <span>14 receipts</span>
+      <span>Nov wtd · all routes</span>
+      <span>38.6 TB</span>
+      <span class="t-amt">-$41,203</span>
+      <span>13 armed</span>
+    </div>
+  </main>
+
+  <aside class="siderail">
+    <div class="side-block">
+      <div class="sec-label">Month-end pack — Nov</div>
+      <div class="card-dark">
+        <div class="d-title">Reconcile, don't screenshot.</div>
+        <p>Every receipt carries bytes, path, delta and rollback handle. Finance ties the ledger to the real invoice — no UI screenshots in the audit pack.</p>
+        <div class="pack-btns">
+          <a class="btn" href="receipts.html">CSV</a>
+          <a class="btn" href="receipts.html">JSON</a>
+          <a class="btn" href="receipts.html">PDF</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="side-block">
+      <div class="sec-label">Reconciliation</div>
+      <div class="row"><span class="k">Metered savings · Nov</span><span class="v">$41,203</span></div>
+      <div class="row"><span class="k">Provider invoice delta</span><span class="v">$39,870</span></div>
+      <div class="row"><span class="k">Variance · repriced legs</span><span class="v warn">$1,333</span></div>
+      <p class="note" style="margin-top:var(--ar-sp-3);">Provider bills lag the meter — variance is repriced legs still settling, not missing money.</p>
+    </div>
+
+    <div class="side-block">
+      <div class="sec-label">Audit trail</div>
+      <div class="audit-card">
+        <div class="a-line">sha256 · ledger-nov.sig</div>
+        <div class="a-line"><span class="dim">7f3a..9c2e</span> · signed 14:06 UTC</div>
+        <div class="a-sub" style="margin-top:8px;">EU Data Act portability attestation attached — exits verifiable to byte level.</div>
+      </div>
+    </div>
+  </aside>
+</div>
+
+<footer class="statusbar">
+  <span>cloudexit v0.8.3</span>
+  <span class="sep">·</span>
+  <span>Ledger 14 entries</span>
+  <span class="sep">·</span>
+  <span>Reconciled <span class="num">-$41,203</span></span>
+  <span class="live">Router live</span>
+</footer>
+
+</body>
+</html>

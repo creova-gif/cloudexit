@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>cloudexit — Lock-in Scan</title>
+<link rel="stylesheet" href="assets/console.css">
+</head>
+<body>
+
+<header class="topbar">
+  <a class="brand" href="index.html">
+    <svg width="14" height="14" viewBox="0 0 14 14" fill="currentColor" aria-hidden="true"><rect x="0" y="0" width="6" height="6" rx="1"/><rect x="8" y="0" width="6" height="6" rx="1"/><rect x="0" y="8" width="6" height="6" rx="1"/><rect x="8" y="8" width="6" height="6" rx="1"/></svg>
+    cloudexit
+  </a>
+  <span class="crumb">Console / Onboarding · Lock-in Scan</span>
+  <div class="topbar-right">
+    <span class="live">Router live</span>
+    <span class="userchip">op.alves</span>
+  </div>
+</header>
+
+<div class="frame">
+  <nav class="rail" aria-label="Console sections">
+    <a href="index.html" title="Routes"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg></a>
+    <a href="route.html" title="Route detail"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="5" cy="6" r="2"/><circle cx="19" cy="18" r="2"/><path d="M7 6h6a4 4 0 0 1 4 4v4"/><path d="M14 14.5l3 3.5 3-3.5"/></svg></a>
+    <a href="scan.html" aria-current="page" title="Lock-in scan"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 7V5a2 2 0 0 1 2-2h2M17 3h2a2 2 0 0 1 2 2v2M21 17v2a2 2 0 0 1-2 2h-2M7 21H5a2 2 0 0 1-2-2v-2"/><path d="M7 12h10"/></svg></a>
+    <a href="spike.html" title="Spike watch"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 12h4l3-8 4 16 3-8h4"/></svg></a>
+    <a href="guards.html" title="Exit guards"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 3l7 3v5c0 4.6-3 8.6-7 10-4-1.4-7-5.4-7-10V6z"/></svg></a>
+    <a href="receipts.html" title="Receipts ledger"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M6 3h12v18l-3-1.8-3 1.8-3-1.8-3 1.8z"/><path d="M9.5 8h5M9.5 12h5"/></svg></a>
+  </nav>
+
+  <main class="page">
+    <div class="page-head">
+      <h1 class="page-title">Lock-in Scan — acme-prod.tfstate</h1>
+      <span class="page-meta">Scan complete · 847 resources parsed · 14:01 UTC</span>
+      <div class="page-actions">
+        <a class="btn btn-ghost" href="scan.html">Re-scan</a>
+        <a class="btn btn-primary" href="route.html">Plan first route</a>
+      </div>
+    </div>
+
+    <div class="score-card">
+      <div>
+        <div class="score-num">71<small>/100</small></div>
+        <div class="sec-label" style="margin-bottom:0;">Lock-in score</div>
+      </div>
+      <div class="score-body">
+        <div class="verdict">Moderately locked — exits are priced, bindings are the work</div>
+        <div class="vb-sub">Scored on bindings, portability and exit surface — not on your bill.</div>
+        <div class="score-bar" role="img" aria-label="Lock-in score 71 out of 100">
+          <i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i><i></i><i></i>
+        </div>
+      </div>
+    </div>
+
+    <table class="tbl">
+      <thead>
+        <tr><th>Finding</th><th>Resources</th><th>Severity</th><th>Exit impact</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td class="cell-strong">Terraform-managed IAM bindings</td>
+          <td class="mono">34</td>
+          <td><span class="sev high">High</span></td>
+          <td class="st-steel">blocks byte moves until decoupled</td>
+        </tr>
+        <tr>
+          <td class="cell-strong">Provider-only CDN rules</td>
+          <td class="mono">12</td>
+          <td><span class="sev high">High</span></td>
+          <td class="st-steel">rewrite as portable edge rules</td>
+        </tr>
+        <tr>
+          <td class="cell-strong">Managed queue — no export path</td>
+          <td class="mono">4 topics</td>
+          <td><span class="sev med">Med</span></td>
+          <td class="st-steel">drain and repoint during the shift</td>
+        </tr>
+        <tr>
+          <td class="cell-strong">K8s node-local PVCs</td>
+          <td class="mono">2</td>
+          <td><span class="sev med">Med</span></td>
+          <td class="st-steel">snapshot to object storage first</td>
+        </tr>
+        <tr>
+          <td class="cell-strong">Proprietary snapshot format</td>
+          <td class="mono">6 vols</td>
+          <td><span class="sev low">Low</span></td>
+          <td class="st-steel">convert via open exporter</td>
+        </tr>
+        <tr>
+          <td class="cell-strong st-ok">Already portable — pg, s3, oci images</td>
+          <td class="mono">791</td>
+          <td><span class="sev none">None</span></td>
+          <td class="st-ok">these bytes can exit today</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div class="scan-foot">
+      <span class="badge">Scan ran locally — state file never left this machine</span>
+      <span class="note-mono">cloudexit scan ./acme-prod.tfstate</span>
+    </div>
+  </main>
+
+  <aside class="siderail">
+    <div class="side-block">
+      <div class="sec-label">Exit estimate — acme-prod</div>
+      <div class="big-figure">38.6 TB</div>
+      <div class="big-figure-sub">bytes with a priced way out</div>
+      <hr>
+      <div class="row"><span class="k">Egress spend now</span><span class="v">$61,800/yr</span></div>
+      <div class="row"><span class="k">After routes</span><span class="v ok">-$41,203/yr (-67%)</span></div>
+      <div class="row"><span class="k">First route</span><span class="v">s3→cdn peer</span></div>
+      <div class="row"><span class="k">First receipt in</span><span class="v">~2 days</span></div>
+    </div>
+
+    <div class="side-block">
+      <div class="sec-label">Top exits by $</div>
+      <div class="row"><span style="font-size:13px; font-weight:600;">media→cdn</span><span class="v ok">-$18.4k/yr</span></div>
+      <div class="row"><span style="font-size:13px; font-weight:600;">logs→archive</span><span class="v ok">-$9.1k/yr</span></div>
+      <div class="row"><span style="font-size:13px; font-weight:600;">db→replica</span><span class="v ok">-$6.0k/yr</span></div>
+    </div>
+
+    <div class="side-block" style="position:sticky; top:24px;">
+      <div style="display:flex; gap:8px; margin-bottom:var(--ar-sp-4);">
+        <a class="btn btn-primary" href="route.html">Plan first route</a>
+        <a class="btn btn-ghost" href="receipts.html">Export scan</a>
+      </div>
+      <p class="note">Everything is priced. If a leg can't be priced, it can't be routed.</p>
+    </div>
+  </aside>
+</div>
+
+<footer class="statusbar">
+  <span>cloudexit v0.8.3</span>
+  <span class="sep">·</span>
+  <span>Scan 847 resources</span>
+  <span class="sep">·</span>
+  <span>Lock-in 71/100</span>
+  <span class="sep">·</span>
+  <span>Exit <span class="num">-$41,203/yr</span></span>
+  <span class="live">Router live</span>
+</footer>
+
+</body>
+</html>

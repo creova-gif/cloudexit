@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>cloudexit — Exit Guards</title>
+<link rel="stylesheet" href="assets/console.css">
+</head>
+<body>
+
+<header class="topbar">
+  <a class="brand" href="index.html">
+    <svg width="14" height="14" viewBox="0 0 14 14" fill="currentColor" aria-hidden="true"><rect x="0" y="0" width="6" height="6" rx="1"/><rect x="8" y="0" width="6" height="6" rx="1"/><rect x="0" y="8" width="6" height="6" rx="1"/><rect x="8" y="8" width="6" height="6" rx="1"/></svg>
+    cloudexit
+  </a>
+  <span class="crumb">Console / Guards</span>
+  <div class="topbar-right">
+    <span class="live">Router live</span>
+    <span class="userchip">op.alves</span>
+  </div>
+</header>
+
+<div class="frame">
+  <nav class="rail" aria-label="Console sections">
+    <a href="index.html" title="Routes"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg></a>
+    <a href="route.html" title="Route detail"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="5" cy="6" r="2"/><circle cx="19" cy="18" r="2"/><path d="M7 6h6a4 4 0 0 1 4 4v4"/><path d="M14 14.5l3 3.5 3-3.5"/></svg></a>
+    <a href="scan.html" title="Lock-in scan"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 7V5a2 2 0 0 1 2-2h2M17 3h2a2 2 0 0 1 2 2v2M21 17v2a2 2 0 0 1-2 2h-2M7 21H5a2 2 0 0 1-2-2v-2"/><path d="M7 12h10"/></svg></a>
+    <a href="spike.html" title="Spike watch"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 12h4l3-8 4 16 3-8h4"/></svg></a>
+    <a href="guards.html" aria-current="page" title="Exit guards"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 3l7 3v5c0 4.6-3 8.6-7 10-4-1.4-7-5.4-7-10V6z"/></svg></a>
+    <a href="receipts.html" title="Receipts ledger"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M6 3h12v18l-3-1.8-3 1.8-3-1.8-3 1.8z"/><path d="M9.5 8h5M9.5 12h5"/></svg></a>
+  </nav>
+
+  <main class="page">
+    <div class="page-head">
+      <h1 class="page-title">Exit Guards</h1>
+      <span class="page-meta">9 rules · 8 armed · last edit 13:20 by op.alves</span>
+      <div class="page-actions">
+        <a class="btn btn-ghost" href="guards.html">Reset defaults</a>
+        <a class="btn btn-primary" href="guards.html">New guard</a>
+      </div>
+    </div>
+
+    <div class="guard-group">
+      <div class="sec-label">Pricing guards</div>
+      <div class="guard-row">
+        <div>
+          <div class="g-name">Hard cap per leg</div>
+          <div class="g-desc">no leg may bill above its quoted $/GB — repriced legs hold, never settle silently</div>
+        </div>
+        <span class="pill pill-armed g-state">Armed · $0.080</span>
+      </div>
+      <div class="guard-row">
+        <div>
+          <div class="g-name">Block mid-shift repricing</div>
+          <div class="g-desc">pause any leg whose price moves more than +150% during a shift</div>
+        </div>
+        <span class="pill pill-armed g-state">Armed · +150%</span>
+      </div>
+      <div class="guard-row">
+        <div>
+          <div class="g-name">Prefer free-tier lanes</div>
+          <div class="g-desc">route through free egress tiers when the delta stays within +8% latency</div>
+        </div>
+        <span class="pill pill-armed g-state">Armed</span>
+      </div>
+    </div>
+
+    <div class="guard-group">
+      <div class="sec-label">Safety guards</div>
+      <div class="guard-row">
+        <div>
+          <div class="g-name">Rollback handle on every route</div>
+          <div class="g-desc">no route exits without an armed rb: handle — one hop back, always</div>
+        </div>
+        <span class="pill pill-armed g-state">Armed</span>
+      </div>
+      <div class="guard-row">
+        <div>
+          <div class="g-name">Canary before full shift</div>
+          <div class="g-desc">move 1% of the stream and meter for 10 min before committing the route</div>
+        </div>
+        <span class="pill pill-armed g-state">Armed · 1%/10m</span>
+      </div>
+      <div class="guard-row">
+        <div>
+          <div class="g-name">Hold on failed verification</div>
+          <div class="g-desc">sha-256 mismatch on any receipt freezes the route and keeps bytes in place</div>
+        </div>
+        <span class="pill pill-paused g-state">Paused</span>
+      </div>
+    </div>
+
+    <div class="guard-group">
+      <div class="sec-label">Compliance guards</div>
+      <div class="guard-row">
+        <div>
+          <div class="g-name">EU Data Act attestation</div>
+          <div class="g-desc">attach portability attestation to every export receipt for audits</div>
+        </div>
+        <span class="pill pill-armed g-state">Armed</span>
+      </div>
+      <div class="guard-row">
+        <div>
+          <div class="g-name">Region allowlist</div>
+          <div class="g-desc">no egress to regions outside the customer-signed allowlist</div>
+        </div>
+        <span class="pill pill-armed g-state">Armed · 11 regions</span>
+      </div>
+      <div class="guard-row">
+        <div>
+          <div class="g-name">Immutable audit log</div>
+          <div class="g-desc">every meter, route and receipt event chains into the sha-256 ledger</div>
+        </div>
+        <span class="pill pill-armed g-state">Armed</span>
+      </div>
+    </div>
+  </main>
+
+  <aside class="siderail">
+    <div class="side-block">
+      <div class="sec-label">Guard — hard_cap_per_leg</div>
+      <div class="big-figure">$0.080 <span style="font-size:18px; color:var(--ar-steel); font-weight:500;">/ GB</span></div>
+      <div class="big-figure-sub">a leg that reprices above cap is held, not settled</div>
+      <hr>
+      <div class="row"><span class="k">Applies to</span><span class="v">all routes</span></div>
+      <div class="row"><span class="k">On breach</span><span class="v">hold leg + page #ops</span></div>
+      <div class="row"><span class="k">Hit today</span><span class="v warn">1× r-4471 14:02</span></div>
+      <div class="row"><span class="k">Held so far</span><span class="v ok">0.4 TB · $512</span></div>
+    </div>
+
+    <div class="side-block">
+      <div class="sec-label">Cap — $/GB</div>
+      <input class="cap-slider" type="range" min="0" max="0.200" step="0.005" value="0.080" aria-label="Cap per GB">
+      <div class="cap-ends"><span>$0.00</span><span>$0.200</span></div>
+    </div>
+
+    <div class="side-block">
+      <div class="sec-label">Edit history</div>
+      <div class="hist">
+        <div><span class="ht">13:20</span> op.alves raised cap $0.060 → $0.080</div>
+        <div><span class="ht">nov 12</span> armed for all routes</div>
+        <div><span class="ht">nov 04</span> created from template:egress-cap</div>
+      </div>
+    </div>
+
+    <div class="side-block">
+      <div style="display:flex; gap:8px; margin-bottom:var(--ar-sp-4);">
+        <a class="btn btn-primary" href="guards.html">Save guard</a>
+        <a class="btn btn-ghost" href="guards.html">Pause</a>
+      </div>
+      <p class="note">Paused guards still meter — they stop holding legs, never stop watching.</p>
+    </div>
+  </aside>
+</div>
+
+<footer class="statusbar">
+  <span>cloudexit v0.8.3</span>
+  <span class="sep">·</span>
+  <span>Guards 8 armed / 9</span>
+  <span class="sep">·</span>
+  <span>0 breached today</span>
+  <span class="live">Router live</span>
+</footer>
+
+</body>
+</html>

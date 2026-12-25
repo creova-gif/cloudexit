@@ -44,6 +44,18 @@ pytest                       # with ee/ present
 mv ee /tmp/ee && pytest; mv /tmp/ee ee   # OSS-core proof
 ```
 
+## Web console (prototype)
+
+`web/` — static reference implementation of the web console designed in the
+brand kit (Paper file `01M9S069VQEJ3MKPZPGFTAZVD0`, page `Pa9`): routes,
+route detail, lock-in scan, exit guards, spike watch, receipts ledger. No
+build step and no backend — figures are the kit's representative data, not
+live meter output.
+
+```bash
+python3 -m http.server 8471 -d web   # then open http://127.0.0.1:8471/
+```
+
 ## Honest scope
 
 Deferred per `docs/adr/001-dossier-not-exit.md`: SHA-256 verified cutover,

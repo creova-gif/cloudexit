@@ -5,3 +5,4 @@ __pycache__/
 .venv/
 benchmarks/results/
 .keelway/
+.impeccable/config.local.json
