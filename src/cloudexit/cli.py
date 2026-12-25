@@ -6,6 +6,7 @@ Stdlib argparse only; OSS core must run with zero install beyond pydantic.
 from __future__ import annotations
 
 import argparse
+import json
 import sys
 
 from . import dossier, egress, lockin
@@ -25,12 +26,15 @@ def _cmd_egress(args: argparse.Namespace) -> int:
 
 
 def _cmd_dossier(args: argparse.Namespace) -> int:
-    md = dossier.build(args.tf_path, args.csv)
+    if args.json:
+        out = json.dumps(dossier.build_dict(args.tf_path, args.csv), indent=2) + "\n"
+    else:
+        out = dossier.build(args.tf_path, args.csv)
     if args.out:
         with open(args.out, "w", encoding="utf-8") as f:
-            f.write(md)
+            f.write(out)
     else:
-        sys.stdout.write(md)
+        sys.stdout.write(out)
     return 0
 
 
@@ -49,6 +53,8 @@ def main(argv: list[str] | None = None) -> int:
     p_dossier = sub.add_parser("dossier", help="compose the one-page sample dossier")
     p_dossier.add_argument("tf_path", help="directory containing .tf files")
     p_dossier.add_argument("--csv", help="billing-export CSV", default=None)
+    p_dossier.add_argument("--json", action="store_true",
+                           help="emit the machine-readable dossier snapshot")
     p_dossier.add_argument("--out", help="write markdown to file instead of stdout", default=None)
     p_dossier.set_defaults(func=_cmd_dossier)
 

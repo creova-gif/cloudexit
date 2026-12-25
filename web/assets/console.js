@@ -42,7 +42,7 @@
     })
     .then(function (d) {
       var scan = d.scan;
-      var eg = d.egress;
+      var eg = d.egress || {};
       var pct = scan.resources_total
         ? Math.round((scan.proprietary_count / scan.resources_total) * 100)
         : 0;
@@ -113,7 +113,7 @@
           );
         }
         (scan.skipped_files || []).forEach(function (s) {
-          html += tableRow("Unreadable file — skipped", s.file || "", "—", "—", "audit may be incomplete");
+          html += tableRow("Unreadable file — skipped", s, "—", "—", "audit may be incomplete");
         });
         el.innerHTML = html;
       });
@@ -163,7 +163,8 @@
 
       fill("command", function (el) {
         el.textContent =
-          "cloudexit dossier " + scan.source + " --csv " + eg.source;
+          "cloudexit dossier " + scan.source +
+          (eg.source ? " --csv " + eg.source : "") + " --json";
       });
       fill("sb-scan", function (el) {
         el.textContent = "Scan " + scan.resources_total + " resources";

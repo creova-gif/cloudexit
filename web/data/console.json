@@ -1,18 +1,12 @@
 {
-  "generated_at": "2026-12-25T16:09:59Z",
+  "generated_at": "2026-12-25T16:41:25Z",
+  "edition": "oss-core",
   "scan": {
     "source": "examples/infra",
     "resources_total": 6,
     "proprietary_count": 5,
     "portable_count": 0,
     "unclassified_count": 1,
-    "unclassified": [
-      {
-        "resource_type": "aws_instance",
-        "provider": "aws",
-        "evidence": "main.tf:23"
-      }
-    ],
     "skipped_files": [],
     "proprietary_groups": [
       {
@@ -61,7 +55,14 @@
         "evidence": "main.tf:2"
       }
     ],
-    "portable_types": []
+    "portable_types": [],
+    "unclassified": [
+      {
+        "resource_type": "aws_instance",
+        "provider": "aws",
+        "evidence": "main.tf:23"
+      }
+    ]
   },
   "egress": {
     "source": "examples/billing/egress.csv",

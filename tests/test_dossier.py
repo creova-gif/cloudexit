@@ -1,3 +1,5 @@
+import json
+
 from cloudexit import cli, dossier
 
 
@@ -43,6 +45,33 @@ def test_cli_dossier_stdout(tmp_path, capsys):
     assert rc == 0
     out = capsys.readouterr().out
     assert "CloudExit dossier" in out
+
+
+def test_cli_dossier_json(tmp_path, capsys):
+    tfdir = tmp_path / "infra"
+    tfdir.mkdir()
+    (tfdir / "main.tf").write_text(TF)
+    csv = tmp_path / "billing.csv"
+    csv.write_text(CSV)
+    rc = cli.main(["dossier", str(tfdir), "--csv", str(csv), "--json"])
+    assert rc == 0
+    d = json.loads(capsys.readouterr().out)
+    assert d["scan"]["resources_total"] == 1
+    assert d["scan"]["proprietary_count"] == 1
+    group = d["scan"]["proprietary_groups"][0]
+    assert group["resource_type"] == "aws_sqs_queue"
+    assert group["evidence"] == "main.tf:1"
+    assert d["egress"]["months_observed"] == 2
+    assert "lines 2-3" in d["egress"]["evidence"]
+
+
+def test_build_dict_without_billing(tmp_path):
+    tfdir = tmp_path / "infra"
+    tfdir.mkdir()
+    (tfdir / "main.tf").write_text(TF)
+    d = dossier.build_dict(tfdir, None)
+    assert d["egress"] is None
+    assert d["scan"]["proprietary_count"] == 1
 
 
 def test_cli_audit_and_egress(tmp_path, capsys):
