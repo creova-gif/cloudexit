@@ -1,6 +1,9 @@
 import json
+from pathlib import Path
 
 from cloudexit import cli, dossier
+
+REPO = Path(__file__).resolve().parents[1]
 
 
 TF = 'resource "aws_sqs_queue" "jobs" {\n  name = "jobs"\n}\n'
@@ -84,3 +87,51 @@ def test_cli_audit_and_egress(tmp_path, capsys):
     assert "aws_sqs_queue" in capsys.readouterr().out
     assert cli.main(["egress", str(csv)]) == 0
     assert "Egress run-rate" in capsys.readouterr().out
+
+
+def test_cli_audit_and_egress_json(tmp_path, capsys):
+    tfdir = tmp_path / "infra"
+    tfdir.mkdir()
+    (tfdir / "main.tf").write_text(TF)
+    csv = tmp_path / "billing.csv"
+    csv.write_text(CSV)
+
+    assert cli.main(["audit", str(tfdir), "--json"]) == 0
+    scan = json.loads(capsys.readouterr().out)
+    assert scan["resources_total"] == 1
+    assert scan["proprietary_groups"][0]["evidence"] == "main.tf:1"
+
+    assert cli.main(["egress", str(csv), "--json"]) == 0
+    est = json.loads(capsys.readouterr().out)
+    assert est["months_observed"] == 2
+    assert "lines 2-3" in est["evidence"]
+
+    # audit --json and dossier --json must agree on the scan section
+    assert cli.main(["dossier", str(tfdir), "--json"]) == 0
+    dossier_scan = json.loads(capsys.readouterr().out)["scan"]
+    assert dossier_scan == scan
+
+
+def test_snapshot_schema_matches_console_contract():
+    # Pin every field web/assets/console.js reads, on the real example
+    # corpus — the pipeline scan.html hydrates from.
+    d = dossier.build_dict(
+        REPO / "examples" / "infra", REPO / "examples" / "billing" / "egress.csv"
+    )
+    scan, eg = d["scan"], d["egress"]
+    for key in (
+        "resources_total", "proprietary_count", "portable_count",
+        "unclassified_count", "skipped_files", "proprietary_groups",
+        "portable_types", "unclassified", "source",
+    ):
+        assert key in scan, key
+    for g in scan["proprietary_groups"]:
+        for key in ("resource_type", "provider", "count", "equivalent", "kind", "note", "evidence"):
+            assert key in g, key
+    for key in (
+        "source", "months_observed", "period_range", "monthly_gb_mean",
+        "monthly_cost_mean_usd", "annualized_cost_usd",
+        "post_act_annual_cost_usd", "projected_annual_savings_usd", "evidence",
+    ):
+        assert key in eg, key
+    assert eg["months_observed"] == 5  # example corpus fixture
