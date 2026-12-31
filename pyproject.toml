@@ -1,6 +1,6 @@
 [project]
 name = "cloudexit"
-version = "0.1.0"
+version = "0.2.0"
 description = "Open-core EU Data Act cloud portability console — evidence-backed lock-in and egress dossiers for EDA negotiations"
 readme = "README.md"
 license = {text = "Apache-2.0"}
