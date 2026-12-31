@@ -16,6 +16,7 @@ from __future__ import annotations
 import csv
 import io
 import math
+import re
 from pathlib import Path
 
 from pydantic import BaseModel, ConfigDict, Field
@@ -49,6 +50,18 @@ class EgressEstimate(BaseModel):
         return f"{self.source_file} lines {first}-{last} ({self.months_observed} periods)"
 
 
+_PERIOD = re.compile(r"\d{4}-(0[1-9]|1[0-2])")
+
+
+def _to_period(value: str | None, *, field: str, source: Path, row: int) -> str:
+    raw = (value or "").strip()[:7]
+    if not _PERIOD.fullmatch(raw):
+        raise ValueError(
+            f"{source} line {row}: non-month '{field}' value {(value or '').strip()!r}"
+        )
+    return raw
+
+
 def _to_float(value: str | None, *, field: str, source: Path, row: int) -> float:
     raw = (value or "").strip()
     if not raw:
@@ -69,37 +82,54 @@ def _to_float(value: str | None, *, field: str, source: Path, row: int) -> float
 def load_csv(path: str | Path) -> list[EgressRow]:
     """Load a billing-export CSV.
 
-    Accepted columns (case-insensitive): period (YYYY-MM), egress_gb,
-    egress_cost_usd, region (optional). Extra columns are ignored.
+    Accepted columns (case-insensitive; CUR-style `line_item/` prefixes are
+    stripped): a period column (YYYY-MM or an ISO date truncated to YYYY-MM),
+    an egress-GB column, a cost column, region (optional). Extra columns are
+    ignored. Rows sharing a period are summed — raw per-service or per-line-item
+    exports do not need pre-aggregation. Filter the export to egress usage
+    types before loading, or the cost column will include non-egress spend.
     """
     p = Path(path)
     text = p.read_text(encoding="utf-8-sig")  # tolerate BOM from Excel exports
     reader = csv.DictReader(io.StringIO(text))
     if reader.fieldnames is None:
         return []
-    lower = {name.lower(): name for name in reader.fieldnames}
+    # normalize: lowercase, take the last /-segment (CUR: line_item/UnblendedCost)
+    lower = {name.lower().rsplit("/", 1)[-1].strip(): name for name in reader.fieldnames}
     col = lambda *names: next((lower[n] for n in names if n in lower), None)
-    period_col = col("period", "month", "billing_period")
-    gb_col = col("egress_gb", "gb", "data_transfer_gb", "usage_gb")
-    cost_col = col("egress_cost_usd", "cost", "cost_usd", "egress_usd")
+    period_col = col("period", "month", "billing_period", "usagestartdate",
+                     "billingperiodstartdate")
+    gb_col = col("egress_gb", "gb", "data_transfer_gb", "usage_gb",
+                 "usagequantity")
+    cost_col = col("egress_cost_usd", "cost", "cost_usd", "egress_usd",
+                   "unblendedcost")
     region_col = col("region")
     if not (period_col and gb_col and cost_col):
         raise ValueError(
             f"{p}: need columns period, egress_gb, egress_cost_usd "
             f"(got {reader.fieldnames})"
         )
-    rows: list[EgressRow] = []
+    by_period: dict[str, EgressRow] = {}
     for i, rec in enumerate(reader, start=2):  # line 1 is the header
-        rows.append(
-            EgressRow(
-                period=(rec.get(period_col) or "").strip(),
-                egress_gb=_to_float(rec.get(gb_col), field=gb_col, source=p, row=i),
-                egress_cost_usd=_to_float(rec.get(cost_col), field=cost_col, source=p, row=i),
-                region=(rec.get(region_col) or "").strip() if region_col else "",
-                source_row=i,
+        period = _to_period(rec.get(period_col), field=period_col, source=p, row=i)
+        gb = _to_float(rec.get(gb_col), field=gb_col, source=p, row=i)
+        cost = _to_float(rec.get(cost_col), field=cost_col, source=p, row=i)
+        region = (rec.get(region_col) or "").strip() if region_col else ""
+        prev = by_period.get(period)
+        if prev is None:
+            by_period[period] = EgressRow(
+                period=period, egress_gb=gb, egress_cost_usd=cost,
+                region=region, source_row=i,
             )
-        )
-    return rows
+        else:
+            by_period[period] = EgressRow(
+                period=period,
+                egress_gb=prev.egress_gb + gb,
+                egress_cost_usd=prev.egress_cost_usd + cost,
+                region=prev.region or region,
+                source_row=prev.source_row,
+            )
+    return list(by_period.values())
 
 
 def estimate(rows: list[EgressRow], source_file: str = "<unknown>") -> EgressEstimate:

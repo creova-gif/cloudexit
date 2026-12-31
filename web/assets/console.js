@@ -182,5 +182,12 @@
           el.textContent += " · representative data";
         }
       });
+      var title = document.querySelector("[data-cx=title]");
+      if (title && !document.querySelector(".proto-chip")) {
+        var chip = document.createElement("span");
+        chip.className = "badge proto-chip";
+        chip.textContent = "Prototype — sample figures";
+        title.insertAdjacentElement("afterend", chip);
+      }
     });
 })();

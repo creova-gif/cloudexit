@@ -39,9 +39,12 @@ period,egress_gb,egress_cost_usd,region
 2026-10,1200,108.40,eu-west-1
 ```
 
-From AWS Cost Explorer / CUR, export monthly totals and keep
-`period` (YYYY-MM), egress GB, and egress USD columns. More periods =
-better mean; two months is the minimum worth presenting.
+From AWS Cost Explorer / CUR you do not need to reformat much:
+`line_item/`-prefixed headers, ISO dates, and multiple rows per month
+are handled — periods truncate to YYYY-MM and rows sharing a period are
+summed. You do need to **filter the export to egress usage types**
+(`*DataTransfer*`) first, or the cost column includes non-egress spend.
+More periods = better mean; two months is the minimum worth presenting.
 
 ```bash
 cloudexit egress your-billing.csv

@@ -40,6 +40,32 @@ def test_rows_sorted_by_period(tmp_path):
     assert est.rows[0].period == "2026-09"
 
 
+def test_cur_shaped_csv_loads_and_groups(tmp_path):
+    # A minimum CUR slice: line_item/ prefixed headers, ISO timestamps,
+    # multiple line items per month — loaded without hand-aggregation.
+    f = tmp_path / "cur.csv"
+    f.write_text(
+        "line_item/UsageStartDate,line_item/UsageType,"
+        "line_item/UsageQuantity,line_item/UnblendedCost,product/region\n"
+        "2026-10-01T00:00:00Z,EU-DataTransfer-Out-Bytes,700,63.00,eu-west-1\n"
+        "2026-10-01T00:00:00Z,EU-DataTransfer-Regional-Bytes,500,45.00,eu-west-1\n"
+        "2026-11-01T00:00:00Z,EU-DataTransfer-Out-Bytes,1400,126.00,eu-west-1\n"
+    )
+    rows = egress.load_csv(f)
+    est = egress.estimate(rows, source_file=str(f))
+    assert est.months_observed == 2
+    assert est.rows[0].period == "2026-10"
+    assert est.rows[0].egress_gb == pytest.approx(1200.0)
+    assert est.rows[0].egress_cost_usd == pytest.approx(108.0)
+
+
+def test_period_must_be_a_month(tmp_path):
+    f = tmp_path / "bad_period.csv"
+    f.write_text("period,egress_gb,egress_cost_usd\nQ4-2026,100,9.0\n")
+    with pytest.raises(ValueError, match="non-month"):
+        egress.load_csv(f)
+
+
 def test_missing_columns_raise(tmp_path):
     f = tmp_path / "bad.csv"
     f.write_text("foo,bar\n1,2\n")

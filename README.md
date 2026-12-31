@@ -13,7 +13,7 @@ file:line or billing-export evidence pointer:
 | `cloudexit egress <csv>` | Monthly + annualized egress run-rate and the post-Data-Act delta from a billing-export CSV |
 | `cloudexit dossier <dir> --csv <export> [--out file]` | Composes both into the one-page dossier |
 
-Billing CSV columns: `period` (YYYY-MM), `egress_gb`, `egress_cost_usd`, optional `region`.
+Billing CSV columns: `period` (YYYY-MM or ISO date), `egress_gb`, `egress_cost_usd`, optional `region`. Common aliases accepted (`month`, `usage_gb`, `cost`, …) including CUR-style `line_item/` prefixes (`line_item/UsageStartDate`, `line_item/UsageQuantity`, `line_item/UnblendedCost`). Rows sharing a period are summed, so unaggregated line-item exports work directly — filter to egress usage types first.
 
 ## Install / run
 
