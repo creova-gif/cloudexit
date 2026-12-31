@@ -1,6 +1,6 @@
 """Terraform/OpenTofu proprietary-dependency audit.
 
-Scans .tf/.tf.json-independent HCL text for `resource` and `data` blocks,
+Scans `.tf` HCL text for `resource` and `data` blocks,
 maps provider resource types to open equivalents, and emits findings with
 file:line evidence pointers. Pure stdlib — a bounded block scanner, not a
 full HCL parser; an hcl2 backend can replace `_iter_blocks` later without
@@ -279,6 +279,13 @@ def scan_directory(path: str | Path) -> LockInReport:
     if not root.is_dir():
         raise FileNotFoundError(f"not a directory or does not exist: {root}")
     report = LockInReport()
+    # Terraform JSON syntax (`.tf.json`) uses a different grammar this
+    # scanner does not parse — disclose those files as blind spots rather
+    # than silently ignoring them.
+    for tf in sorted(root.rglob("*.tf.json")):
+        if tf.is_file():
+            rel = str(tf.relative_to(root)) if tf.is_relative_to(root) else str(tf)
+            report.skipped.append(f"{rel} (terraform JSON syntax — not scanned)")
     for tf in sorted(root.rglob("*.tf")):
         if not tf.is_file():
             continue

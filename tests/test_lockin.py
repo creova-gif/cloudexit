@@ -88,6 +88,20 @@ def test_scan_directory_and_markdown(tmp_path):
         assert f"{f.file}:{f.line}" in md
 
 
+def test_tf_json_files_disclosed_not_scanned(tmp_path):
+    (tmp_path / "main.tf").write_text(SAMPLE_TF)
+    # Terraform JSON syntax is a different grammar — disclosed, not silently
+    # ignored and not wrongly parsed by the HCL regex.
+    (tmp_path / "mod.tf.json").write_text(
+        '{"resource": {"aws_sqs_queue": {"q": {}}}}'
+    )
+    report = lockin.scan_directory(tmp_path)
+    assert len(report.findings) == 5  # only the .tf findings
+    assert len(report.skipped) == 1
+    assert "mod.tf.json" in report.skipped[0]
+    assert "not scanned" in report.skipped[0]
+
+
 def test_mapping_table_size():
     # TASKS.md asks for 40+ proprietary service mappings
     assert len(lockin.PROPRIETARY_MAP) >= 40
