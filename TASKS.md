@@ -8,4 +8,6 @@
 - [x] Strict egress CSV validation: non-numeric, missing, and non-finite values fail with file:line detail (was silent 0.0)
 - [x] Input-integrity hardening: missing scan path raises, unreadable .tf files disclosed as blind spots (not dropped), BOM-tolerant CSV, clean CLI errors (exit 2, no tracebacks)
 - [x] Web console prototype (`web/`): implements Paper kit page `Pa9` screens 08–08f as static HTML/CSS — tokens, self-hosted fonts, 6 screens, verified via `impeccable shot` at 1440×900
+- [x] Real-corpus validation: terraform-finops-iac @ f796274 vendored into evals (137/137 invariants, tier real-corpus+synthetic)
+- [x] release.yml: tag-push build + PyPI trusted publishing + GitHub release artifacts (pending-publisher setup on PyPI still needed)
 - [ ] KILL/CONTINUE gate 2027-01-09 — run `docs/memos/kill-continue-2027-01-09.md` (architect committed yes required: named event + repo + billing export access)

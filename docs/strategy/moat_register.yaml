@@ -10,14 +10,14 @@ moats:
   - id: "cloudexit-moat-process-power"
     category: "process_power"
     priority: "primary"
-    maturity_gate: "M2"
+    maturity_gate: "M3"
     strategic_objective: "Deliver deterministic, auditable, domain-specialized execution workflows resilient to real-world edge cases."
     competitive_hypothesis: "Generic AI wrappers and manual workflows fail on determinism, exception recovery, and auditability."
     associated_capabilities:
       - "Terraform/OpenTofu proprietary-dependency scanner with file:line evidence (lockin.py)"
       - "Billing-export egress run-rate + Data Act delta estimator (egress.py)"
       - "One-page dossier composer (dossier.py, cli.py)"
-    implementation_status: "Working prototype; 31 tests + 24/24 deterministic invariants on synthetic fixtures; input-integrity hardened (missing paths fail loudly, unreadable files disclosed, strict CSV payloads); not yet run on real infra"
+    implementation_status: "Verified on real corpus; 38 tests + 137/137 deterministic invariants across synthetic + vendored real-corpus fixtures (CI-reproducible); input-integrity hardened; JSON output on all subcommands; generic-LLM baseline comparison still pending a live run"
     research_dependencies:
       - "docs/research/RESEARCH_AGENDA.md"
     code_locations:
@@ -34,7 +34,7 @@ moats:
     evaluation_methodology: "Reproducible end-to-end accuracy, latency, and failure-recovery benchmarks against manual and generic LLM baselines."
     benchmark_baseline: "Manual workflow / ungrounded frontier LLM wrapper"
     acceptance_threshold: ">=99% deterministic invariant pass rate; zero unlogged state mutations"
-    latest_verified_result: "20/20 invariants (100%) on synthetic eval fixtures + laboratory run on real GCP Terraform corpus (72 resources, 59 proprietary, 13 unclassified plumbing); generic-LLM baseline pending live run — not fabricated"
+    latest_verified_result: "137/137 invariants (100%) — synthetic fixtures + vendored real corpus terraform-finops-iac @ f796274 (68 resources, 56 proprietary, 12 portable/blind-spot; CI-reproducible in evals/fixtures/lockin-finops-iac); generic-LLM baseline pending live run — not fabricated"
     evidence_references:
       - "benchmarks/results/latest.json"
       - "tests/"

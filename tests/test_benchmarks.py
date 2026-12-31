@@ -10,7 +10,17 @@ import run_benchmarks  # noqa: E402
 
 def test_benchmark_gate_passes_and_report_is_tier_tagged():
     report = run_benchmarks.run()
-    assert report["tier"] == "synthetic"
+    # tier honestly tags every fixture provenance present in the manifest
+    manifest = json.loads((REPO_ROOT / "evals" / "MANIFEST.json").read_text())
+    expected = "+".join(
+        sorted(
+            {
+                fx.get("tier", manifest.get("tier", "synthetic"))
+                for fx in manifest["fixtures"]
+            }
+        )
+    )
+    assert report["tier"] == expected
     assert report["gate_passed"] is True
     assert report["invariant_pass_rate"] >= 0.99
     assert report["invariants_total"] > 0

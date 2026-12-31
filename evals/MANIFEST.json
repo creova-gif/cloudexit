@@ -1,10 +1,11 @@
 {
-  "version": "1.0.1",
+  "version": "1.1.0",
   "tier": "synthetic",
-  "provenance": "All fixtures authored by hand for CI; no customer data, no scraped data. Apache-2.0.",
+  "provenance": "Hand-authored fixtures: synthetic, no customer data, Apache-2.0. lockin-finops-iac: real corpus vendored from github.com/creova-gif/terraform-finops-iac @ f796274 (MIT, same owner; GCP AI-infra module library, 96 .tf files).",
   "fixtures": [
     {"id": "lockin-basic", "kind": "lockin", "path": "fixtures/lockin-basic"},
     {"id": "lockin-edge", "kind": "lockin", "path": "fixtures/lockin-edge"},
-    {"id": "egress-monthly", "kind": "egress", "path": "fixtures/egress-monthly"}
+    {"id": "egress-monthly", "kind": "egress", "path": "fixtures/egress-monthly"},
+    {"id": "lockin-finops-iac", "kind": "lockin", "path": "fixtures/lockin-finops-iac", "tier": "real-corpus", "source": "https://github.com/creova-gif/terraform-finops-iac @ f796274fb81969c8b5689130f2e7818c34a77e7f"}
   ]
 }

@@ -96,3 +96,28 @@ artifact, not a product surface.
 Score rationale: the CLI does what it claims, verifiably — that earns
 the floor. Nothing yet proves it on partner reality — that caps the
 ceiling.
+
+## Update — same day, later
+
+- **Blocker #1 partially closed.** First real-corpus validation:
+  `creova-gif/terraform-finops-iac` (public, MIT, same owner) @
+  `f796274` — 96 `.tf` files, GCP AI-infra module library. Result: 68
+  resources, 56 proprietary, 12 portable/blind-spot, all with file:line
+  evidence. The corpus is now vendored as
+  `evals/fixtures/lockin-finops-iac` so the benchmark reproduces in CI:
+  **137/137 invariants, tier `real-corpus+synthetic`**. Remaining on
+  this item: a *partner's* corpus (not our own) and a real billing
+  export — the gate still needs both.
+- **Blocker #3 tail closed.** Repo public with CI green; v0.2.0 tagged
+  with wheel+sdist on the GitHub release; `release.yml` adds tag-push
+  publishing (PyPI trusted publishing pending the user adding
+  `cloudexit` as a pending publisher — owner `creova-gif`, workflow
+  `release.yml`).
+- **process_power gate: M2 → M3** (register's own threshold — ≥99%
+  invariant pass, zero unlogged mutations — now met reproducibly on a
+  real corpus). `generic_llm_wrapper` baseline still pending a live
+  run; competitive claim unchanged.
+- Score impact: **~3.0/5** for the facilitated-dossier motion. The
+  remaining distance to partner-ready is external: partner-shaped
+  fixture (theirs, not ours), billing export, and the architect's
+  committed yes.

@@ -102,8 +102,11 @@ def run() -> dict:
     total = len(checks)
     passed = sum(1 for c in checks if c["passed"])
     rate = passed / total if total else 0.0
+    tiers = sorted(
+        {fx.get("tier", manifest.get("tier", "synthetic")) for fx in manifest["fixtures"]}
+    )
     report = {
-        "tier": manifest.get("tier", "synthetic"),
+        "tier": "+".join(tiers),
         "generated_at": datetime.now(timezone.utc).isoformat(),
         "evals_manifest_version": manifest["version"],
         "invariants_total": total,
